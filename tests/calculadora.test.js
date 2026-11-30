@@ -23,4 +23,10 @@ describe('Pruebas para la Calculadora', () => {
     expect(restar(0, 0)).toBe(0);
   });
 
+  it('debería multiplicar dos números correctamente', () => {
+    expect(multiplicar(2, 2)).toBe(4);
+    expect(multiplicar(10, -5)).toBe(-50);
+    expect(multiplicar(0, 0)).toBe(0);
+  });
+
 });
