@@ -1,6 +1,6 @@
 // Importamos solo lo que necesitamos testear
 // ¡Actualizado para incluir 'restar'!
-const { sumar, restar } = require('../src/calculadora');
+const { sumar, restar, multiplicar, dividir } = require('../src/calculadora');
 
 // 'describe' agrupa tests relacionados. Es bueno para organizar.
 describe('Pruebas para la Calculadora', () => {
@@ -27,6 +27,12 @@ describe('Pruebas para la Calculadora', () => {
     expect(multiplicar(2, 2)).toBe(4);
     expect(multiplicar(10, -5)).toBe(-50);
     expect(multiplicar(0, 0)).toBe(0);
+  });
+
+  it('debería dividir dos números correctamente', () => {
+    expect(dividir(4, 2)).toBe(2);
+    expect(dividir(10, 5)).toBe(2);
+    expect(dividir(0, 1)).toBe(0);
   });
 
 });
