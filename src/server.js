@@ -26,7 +26,33 @@ app.get('/health', (req, res) => {
 
 // Definimos una ruta "Home" (/)
 app.get('/', (req, res) => {
-  res.send('¡Hola Mundo! Este es nuestro servidor de calculadora.');
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="es">
+      <head>
+        <meta charset="UTF-8" />
+        <title>Calculadora CI/CD</title>
+        <style>
+          body { font-family: system-ui, sans-serif; max-width: 640px; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; color: #1f2937; }
+          h1 { color: #0f172a; }
+          ul { padding-left: 1.25rem; }
+          code { background: #f3f4f6; padding: 0.15rem 0.35rem; border-radius: 4px; }
+        </style>
+      </head>
+      <body>
+        <h1>¡Bienvenido a la Calculadora CI/CD!</h1>
+        <p>Desplegado automáticamente con GitHub Actions, GitHub Packages y Render.</p>
+        <h2>Rutas disponibles</h2>
+        <ul>
+          <li><a href="/sumar?a=5&b=3"><code>/sumar?a=5&b=3</code></a></li>
+          <li><a href="/restar?a=10&b=4"><code>/restar?a=10&b=4</code></a></li>
+          <li><a href="/multiplicar?a=6&b=7"><code>/multiplicar?a=6&b=7</code></a></li>
+          <li><a href="/dividir?a=20&b=4"><code>/dividir?a=20&b=4</code></a></li>
+          <li><a href="/health"><code>/health</code></a></li>
+        </ul>
+      </body>
+    </html>
+  `);
 });
 
 // Definimos una ruta para sumar
